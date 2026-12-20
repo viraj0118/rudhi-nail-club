@@ -72,3 +72,14 @@
   .mobile-quick-actions a{font-size:11px;min-height:58px}
   .mobile-quick-actions a.mobile-instagram{background:#806092}
 }
+/* YouTube companion link */
+.social-buttons{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.youtube-button{display:inline-flex;align-items:center;gap:18px;padding:16px 21px;border:1px solid var(--purple);color:var(--purple);border-radius:3px;font-size:12px;font-weight:600;transition:background .2s ease,transform .2s ease}
+.youtube-button:hover{background:#fffdf9;transform:translateY(-2px)}
+@media(max-width:680px){
+  .social-buttons{align-items:stretch;flex-direction:column}
+  .social-buttons a{justify-content:center}
+  .mobile-quick-actions{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .mobile-quick-actions a{font-size:10px;padding:0 2px}
+  .mobile-quick-actions a.mobile-youtube{background:#a33b42}
+}
