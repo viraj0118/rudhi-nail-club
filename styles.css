@@ -52,3 +52,23 @@
 .service-card h3{font-size:22px;line-height:1.25;margin:0 0 12px}
 .service-card p{font-size:12px;line-height:1.9;max-width:250px}
 @media(max-width:680px){.service-card{min-height:225px;padding:22px 17px}.service-card h3{font-size:18px}.service-card p{font-size:11px}}
+
+/* Featured Instagram destination */
+.instagram-feature{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:55px;background:#f3edf6}
+.instagram-feature-copy h2{font-size:clamp(39px,5vw,58px)}
+.instagram-feature-copy>p:not(.eyebrow){max-width:500px;color:var(--muted);font-size:13px;line-height:2;margin:23px 0 28px}
+.instagram-button{display:inline-flex;align-items:center;gap:22px;padding:16px 21px;background:var(--purple);color:#fff;border-radius:3px;font-size:12px;font-weight:600;transition:background .2s ease,transform .2s ease}
+.instagram-button:hover{background:#604174;transform:translateY(-2px)}
+.instagram-feature-card{min-height:285px;padding:35px 25px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;color:var(--purple);background:linear-gradient(145deg,#e5d7ed,#c9b6e4);border:9px solid #fffdf9;box-shadow:0 18px 45px #3b1f4e12;transform:rotate(1.5deg)}
+.instagram-symbol{width:62px;height:62px;border:1.5px solid var(--purple);border-radius:19px;display:grid;place-items:center;font-size:43px;line-height:1}
+.instagram-feature-card strong{font-family:"Playfair Display",serif;font-size:27px;font-weight:500}
+.instagram-feature-card>span:not(.instagram-symbol){font-size:11px;color:#5f4c69}
+.instagram-feature-card .instagram-card-link{margin-top:12px;font-size:9px!important;letter-spacing:.17em;font-weight:700}
+@media(max-width:680px){
+  .instagram-feature{grid-template-columns:1fr;gap:32px}
+  .instagram-feature-copy h2{font-size:43px}
+  .instagram-feature-card{min-height:235px;transform:none}
+  .mobile-quick-actions{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .mobile-quick-actions a{font-size:11px;min-height:58px}
+  .mobile-quick-actions a.mobile-instagram{background:#806092}
+}
