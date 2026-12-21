@@ -157,3 +157,4 @@ a.service-card{display:flex;flex-direction:column;align-items:flex-start}
 .footer-grid>div:last-child ul{display:flex;gap:24px}
 .footer-grid>div:last-child li a{padding:6px 0}
 }
+:where(img){height:auto}
