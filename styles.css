@@ -119,3 +119,5 @@
 .service-page-content,.service-faq{padding:65px 7vw}
 }
 .service-page .mobile-quick-actions{grid-template-columns:.8fr 1.5fr .8fr}
+a.service-card{display:flex;flex-direction:column;align-items:flex-start}
+.service-more{margin-top:auto;padding-top:14px;font-size:11px;font-weight:600;color:var(--purple)}
