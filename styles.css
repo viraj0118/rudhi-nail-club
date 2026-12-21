@@ -83,6 +83,3 @@
   .mobile-quick-actions a{font-size:10px;padding:0 2px}
   .mobile-quick-actions a.mobile-youtube{background:#a33b42}
 }
-/* Service-page links on the homepage */
-.service-footnote a{color:var(--purple);font-weight:700;border-bottom:1px solid var(--gold);padding-bottom:2px}
-@media(max-width:900px){.nav-links{gap:12px;flex-wrap:wrap}.nav-links>a{white-space:nowrap}}
