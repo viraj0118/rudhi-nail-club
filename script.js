@@ -17,4 +17,13 @@ navigation.querySelectorAll("a").forEach((link) => {
   });
 });
 
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || !navigation.classList.contains("open")) return;
+  navigation.classList.remove("open");
+  menuButton.setAttribute("aria-expanded", "false");
+  menuButton.setAttribute("aria-label", "Open navigation");
+  menuButton.textContent = "☰";
+  menuButton.focus();
+});
+
 document.getElementById("year").textContent = new Date().getFullYear();
