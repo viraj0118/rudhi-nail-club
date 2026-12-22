@@ -160,3 +160,5 @@ a.service-card{display:flex;flex-direction:column;align-items:flex-start}
 :where(img){height:auto}
 .footer-hours{margin:6px 0;font-size:12px;color:#cbb8d8}
 :where(a,button,summary):focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.course-list{margin:0;padding-left:18px;color:var(--muted);font-size:13px;line-height:2}
+.service-detail .eyebrow{margin:0 0 8px}
