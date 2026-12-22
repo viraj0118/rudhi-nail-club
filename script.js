@@ -27,20 +27,10 @@ document.addEventListener("keydown", (event) => {
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
-// Google Ads tag
+// Google Ads IDs (the Google tag itself is in each page's <head>)
 const GOOGLE_ADS_ID = "AW-18360990555";
 // Paste the label from your Google Ads conversion action between the quotes
 const WHATSAPP_LABEL = "";
-
-window.dataLayer = window.dataLayer || [];
-function gtag() { window.dataLayer.push(arguments); }
-gtag("js", new Date());
-gtag("config", GOOGLE_ADS_ID);
-
-const googleTag = document.createElement("script");
-googleTag.async = true;
-googleTag.src = "https://www.googletagmanager.com/gtag/js?id=" + GOOGLE_ADS_ID;
-document.head.appendChild(googleTag);
 
 // Count a conversion when someone taps a WhatsApp link
 document.querySelectorAll('a[href^="https://wa.me/"]').forEach((link) => {
