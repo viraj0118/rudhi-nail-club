@@ -58,7 +58,7 @@ document.addEventListener("click", (event) => {
 
   const href = link.getAttribute("href") || "";
   const label = (link.textContent || link.getAttribute("aria-label") || "").trim().slice(0, 100);
-  const isWhatsApp = /^https?:\\/\\/(wa\\.me|api\\.whatsapp\\.com)\\//i.test(href);
+  const isWhatsApp = /^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href);
   const isPhone = /^tel:/i.test(href);
   const isBookingLink = /book|appointment|enquir/i.test(label) ||
     /book|appointment/i.test(link.className || "");
