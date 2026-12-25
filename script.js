@@ -41,12 +41,10 @@ document.querySelectorAll('a[href^="https://wa.me/"]').forEach((link) => {
 });
 
 
-// GA4 interaction events: these are sent to GTM through the dataLayer.
-// Configure matching Custom Event triggers and GA4 Event tags in GTM.
+// GA4 interaction events, sent straight to Google Analytics
 function pushAnalyticsEvent(eventName, parameters = {}) {
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({
-    event: eventName,
+  gtag("event", eventName, {
+    send_to: "G-2CBHEJ8T1N",
     ...parameters,
     page_path: window.location.pathname
   });
