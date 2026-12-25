@@ -39,3 +39,12 @@ document.querySelectorAll('a[href^="https://wa.me/"]').forEach((link) => {
     gtag("event", "conversion", { send_to: GOOGLE_ADS_ID + "/" + WHATSAPP_LABEL });
   });
 });
+
+// Google Analytics: record WhatsApp and phone taps as leads
+const ANALYTICS_ID = "G-2CBHEJ8T1N";
+document.querySelectorAll('a[href^="https://wa.me/"], a[href^="tel:"]').forEach((link) => {
+  link.addEventListener("click", () => {
+    const method = link.protocol === "tel:" ? "phone" : "whatsapp";
+    gtag("event", "generate_lead", { send_to: ANALYTICS_ID, method });
+  });
+});
