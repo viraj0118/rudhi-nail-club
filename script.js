@@ -29,8 +29,8 @@ document.addEventListener("keydown", (event) => {
 document.getElementById("year").textContent = new Date().getFullYear();
 // Google Ads IDs (the Google tag itself is in each page's <head>)
 const GOOGLE_ADS_ID = "AW-18360990555";
-// Paste the label from your Google Ads conversion action between the quotes
-const WHATSAPP_LABEL = "";
+// Label from the Google Ads "Contact" conversion action (added 2026-12-27)
+const WHATSAPP_LABEL = "xT3UCNedxtUdENv2mbNE";
 
 // Count a conversion when someone taps a WhatsApp link
 document.querySelectorAll('a[href^="https://wa.me/"]').forEach((link) => {
@@ -73,6 +73,20 @@ document.addEventListener("click", (event) => {
       link_url: href,
       link_text: label
     });
+  }
+
+
+  const formRoutes = {
+    "/book/": "booking_form_click",
+    "/course-enquiry/": "course_enquiry_click",
+    "/apply/": "job_application_click",
+    "/form/": "feedback_form_click",
+    "/review/": "google_review_click",
+    "/rate-card/": "rate_card_click"
+  };
+  const formEvent = formRoutes[href] || formRoutes[href + "/"];
+  if (formEvent) {
+    pushAnalyticsEvent(formEvent, { link_url: href, link_text: label });
   }
 
   if (isBookingLink) {
