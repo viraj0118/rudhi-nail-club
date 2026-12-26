@@ -188,3 +188,6 @@ a.service-card{display:flex;flex-direction:column;align-items:flex-start}
 .rate-poster{margin:26px auto 4px;max-width:520px;text-align:center}
 .rate-poster img{width:100%;height:auto;border:1px solid #e8ddec;border-radius:6px}
 .rate-poster figcaption{color:var(--muted);font-size:11px;margin-top:10px}
+
+.google-rating{color:var(--gold);font-size:15px;margin-top:10px}.google-rating strong{color:var(--purple)}
+.reviews-link{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
