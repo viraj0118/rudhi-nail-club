@@ -1,14 +1,14 @@
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".nav-links");
 
-menuButton.addEventListener("click", () => {
+menuButton?.addEventListener("click", () => {
   const isOpen = navigation.classList.toggle("open");
   menuButton.setAttribute("aria-expanded", String(isOpen));
   menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
   menuButton.textContent = isOpen ? "×" : "☰";
 });
 
-navigation.querySelectorAll("a").forEach((link) => {
+navigation?.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => {
     navigation.classList.remove("open");
     menuButton.setAttribute("aria-expanded", "false");
@@ -18,7 +18,7 @@ navigation.querySelectorAll("a").forEach((link) => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key !== "Escape" || !navigation.classList.contains("open")) return;
+  if (event.key !== "Escape" || !navigation?.classList.contains("open")) return;
   navigation.classList.remove("open");
   menuButton.setAttribute("aria-expanded", "false");
   menuButton.setAttribute("aria-label", "Open navigation");
@@ -26,7 +26,7 @@ document.addEventListener("keydown", (event) => {
   menuButton.focus();
 });
 
-document.getElementById("year").textContent = new Date().getFullYear();
+const yearEl=document.getElementById("year"); if(yearEl) yearEl.textContent = new Date().getFullYear();
 // Google Ads IDs (the Google tag itself is in each page's <head>)
 const GOOGLE_ADS_ID = "AW-18360990555";
 // Label from the Google Ads "Contact" conversion action (added 2026-12-27)
