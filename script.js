@@ -84,7 +84,11 @@ document.addEventListener("click", (event) => {
     "/review/": "google_review_click",
     "/rate-card/": "rate_card_click"
   };
-  const formEvent = formRoutes[href] || formRoutes[href + "/"];
+  // Resolve relative links such as "../book/" before matching
+  const target = new URL(href, window.location.href);
+  const formEvent = target.origin === window.location.origin
+    ? formRoutes[target.pathname.replace(/\/?$/, "/")]
+    : undefined;
   if (formEvent) {
     pushAnalyticsEvent(formEvent, { link_url: href, link_text: label });
   }
