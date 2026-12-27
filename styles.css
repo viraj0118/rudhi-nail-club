@@ -174,9 +174,6 @@ a.service-card{display:flex;flex-direction:column;align-items:flex-start}
 .price-note p{color:var(--muted);font-size:14px;line-height:1.9;max-width:640px}
 @media(max-width:680px){.rate-card{padding:24px 18px}.price-note{padding:44px 7vw 4px}}
 
-.rate-poster{margin:26px auto 4px;max-width:520px;text-align:center}
-.rate-poster img{width:100%;height:auto;border:1px solid #e8ddec;border-radius:6px}
-.rate-poster figcaption{color:var(--muted);font-size:11px;margin-top:10px}
 
 .google-rating{color:var(--gold);font-size:15px;margin-top:10px}.google-rating strong{color:var(--purple)}
 .reviews-link{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
@@ -223,10 +220,5 @@ a.service-card{display:flex;flex-direction:column;align-items:flex-start}
 .rate-card li>span:last-child{white-space:nowrap}
 .rate-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:20px}
 .rate-actions .button-outline{border:1px solid var(--purple);color:var(--purple)}
-.poster-page{text-align:center;background:#f3edf6;padding:24px 16px 48px}
-.poster-logo{width:170px;height:auto}
-.poster-page h1{font-family:"Playfair Display",serif;font-weight:500;color:var(--purple);margin:8px 0}
-.poster-page p{color:var(--muted);font-size:14px;margin:0 0 20px}
-.poster-zoom img{display:block;width:min(100%,560px);height:auto;margin:auto;border-radius:8px;box-shadow:0 18px 44px #3b1f4e22}
-.poster-page .poster-hint{font-size:12px;margin:10px 0 0}
 .service-price{line-height:1.6}.service-price.quote strong{font-size:13px}
+#prices{scroll-margin-top:100px}

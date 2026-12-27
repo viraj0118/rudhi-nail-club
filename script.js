@@ -86,6 +86,7 @@ document.addEventListener("click", (event) => {
   };
   // Resolve relative links such as "../book/" before matching
   const target = new URL(href, window.location.href);
+  if (target.hash === "#prices") pushAnalyticsEvent("rate_card_click", { link_url: href, link_text: label });
   const formEvent = target.origin === window.location.origin
     ? formRoutes[target.pathname.replace(/\/?$/, "/")]
     : undefined;
