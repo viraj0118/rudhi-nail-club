@@ -112,3 +112,35 @@ document.addEventListener("submit", (event) => {
     form_action: form.getAttribute("action") || ""
   });
 }, true);
+
+// Gallery: tap to enlarge, and a shorter grid on phones
+const lightbox = document.querySelector(".lightbox");
+if (lightbox) {
+  const bigImage = lightbox.querySelector("img");
+  const title = lightbox.querySelector("p");
+  const ask = lightbox.querySelector("a");
+  document.querySelectorAll(".photo-open").forEach((button) => {
+    button.addEventListener("click", () => {
+      const image = button.querySelector("img");
+      const name = button.closest("figure").querySelector("figcaption").textContent;
+      bigImage.src = image.getAttribute("src");
+      bigImage.alt = image.alt;
+      title.textContent = name;
+      ask.href = "https://wa.me/919699020502?text=" +
+        encodeURIComponent(`Hi Rudhi Nail Club, I'd like to book the "${name}" design from your website.`);
+      lightbox.showModal();
+    });
+  });
+  lightbox.querySelector(".lightbox-close").addEventListener("click", () => lightbox.close());
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) lightbox.close();
+  });
+  const grid = document.querySelector("#gallery .photo-grid");
+  const more = document.querySelector(".gallery-more");
+  grid.classList.add("collapsed");
+  more.hidden = false;
+  more.addEventListener("click", () => {
+    grid.classList.remove("collapsed");
+    more.hidden = true;
+  });
+}

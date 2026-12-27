@@ -191,3 +191,18 @@ a.service-card{display:flex;flex-direction:column;align-items:flex-start}
 .review-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:12px}
 .review-card{flex:0 0 84%;scroll-snap-align:start}
 }
+
+/* Gallery */
+.photo-open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden}
+.photo-card figcaption{font-size:11px}
+.gallery-more{display:none;background:none;border:1px solid var(--purple);color:var(--purple);font-family:inherit;cursor:pointer;margin:18px auto 0}
+.gallery-note{font-size:12px;text-align:center}
+.lightbox{border:0;border-radius:8px;padding:16px;background:var(--cream);text-align:center;max-width:min(92vw,520px)}
+.lightbox::backdrop{background:#281735d9}
+.lightbox img{display:block;margin:0 auto;max-width:100%;max-height:68vh;border-radius:4px}
+.lightbox p{color:var(--purple);font-size:14px;margin:12px 0}
+.lightbox-close{position:absolute;top:22px;right:22px;width:36px;height:36px;border:0;border-radius:50%;background:var(--cream);color:var(--purple);font-size:22px;line-height:1;cursor:pointer}
+@media(max-width:680px){
+.photo-grid.collapsed .photo-card:nth-child(n+7){display:none}
+.gallery-more:not([hidden]){display:block}
+}
