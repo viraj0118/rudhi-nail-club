@@ -222,3 +222,16 @@ a.service-card{display:flex;flex-direction:column;align-items:flex-start}
 .rate-actions .button-outline{border:1px solid var(--purple);color:var(--purple)}
 .service-price{line-height:1.6}.service-price.quote strong{font-size:13px}
 #prices{scroll-margin-top:100px}
+
+/* Service subpages */
+.service-page .price-note{max-width:752px;margin:40px auto;padding:28px;background:var(--white);border:1px solid #e8ddec}
+.service-page .price-note h2{margin:0;font-size:28px}
+.service-page .price-note ul{max-width:none;margin:12px 0 0}
+.service-page .price-note li{display:flex;justify-content:flex-end;align-items:baseline;gap:4px;font-size:13px}
+.service-page .price-note li .what{margin-right:auto;padding-right:12px}
+.service-page .price-note li s,.service-page .price-note li strong{white-space:nowrap}
+.service-page .price-note p{max-width:none;margin:12px 0 0}
+.service-page .booking-band{justify-content:flex-start;flex-wrap:wrap}
+.service-page .booking-band>div{margin-right:auto}
+.more-services{margin:40px 0 0}
+@media(max-width:780px){.service-page .price-note{margin:24px 5vw;padding:22px 18px}}
