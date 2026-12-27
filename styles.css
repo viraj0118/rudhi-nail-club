@@ -180,3 +180,14 @@ a.service-card{display:flex;flex-direction:column;align-items:flex-start}
 
 .google-rating{color:var(--gold);font-size:15px;margin-top:10px}.google-rating strong{color:var(--purple)}
 .reviews-link{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+
+/* Reviews */
+.reviews-summary{max-width:290px}
+.reviews-summary p{margin:0;color:var(--muted);font-size:13px;line-height:1.9}
+.reviews-summary .google-rating{color:var(--gold);font-size:15px;margin-top:12px}
+.reviews-link{justify-content:center}
+@media(max-width:680px){
+.reviews-summary{margin-top:20px}
+.review-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:12px}
+.review-card{flex:0 0 84%;scroll-snap-align:start}
+}
