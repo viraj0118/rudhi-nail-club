@@ -235,3 +235,14 @@ a.service-card{display:flex;flex-direction:column;align-items:flex-start}
 .service-page .booking-band>div{margin-right:auto}
 .more-services{margin:40px 0 0}
 @media(max-width:780px){.service-page .price-note{margin:24px 5vw;padding:22px 18px}}
+
+/* Updates: show posters in full */
+.update-card{display:flex;flex-direction:column}
+.update-card img{height:auto;max-height:none;aspect-ratio:4/5;object-fit:contain;background:#f2f0ef}
+.update-card>div{flex:1}
+.update-card p{font-size:13px}
+.update-card .service-more{display:inline-block;margin-right:14px;padding:6px 0;font-size:12px}
+@media(max-width:680px){
+  .updates-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:12px}
+  .update-card{flex:0 0 84%;scroll-snap-align:start}
+}
