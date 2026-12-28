@@ -246,3 +246,15 @@ a.service-card{display:flex;flex-direction:column;align-items:flex-start}
   .updates-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:12px}
   .update-card{flex:0 0 84%;scroll-snap-align:start}
 }
+
+/* Comparison guide card under the rate card */
+.guide-card{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:720px;margin:14px auto 0;padding:20px 24px;background:#f1eaf5;border:1px solid #e3d6ea;color:var(--purple);text-decoration:none;transition:border-color .2s}
+.guide-card:hover,.guide-card:focus-visible{border-color:var(--purple)}
+.guide-card>span{display:flex;flex-direction:column;gap:4px}
+.guide-card small{color:#7d5f91;font-size:9px;font-weight:700;letter-spacing:.14em}
+.guide-card strong{font-family:"Playfair Display",serif;font-weight:500;font-size:21px}
+.guide-card span span{font-size:13px;line-height:1.7;color:var(--muted)}
+.guide-card b{font-size:12px;white-space:nowrap}
+@media(max-width:680px){
+  .guide-card{flex-direction:column;align-items:flex-start;gap:10px;padding:18px}
+}
