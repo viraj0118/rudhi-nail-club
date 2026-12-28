@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Booking planner (prototype) | Rudhi Nail Club</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#FAF7F0;color:#302638;font-family:"DM Sans",system-ui,sans-serif}
+.app{max-width:720px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column}
+button,input,select{font-family:inherit}button{cursor:pointer}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:500;color:#3B1F4E;margin:0}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px}
+header div{text-align:center}h1{font-size:22px}header span{font-size:12px;color:#6b5f72}
+.nav{width:44px;height:44px;border:1px solid #ddd0e5;border-radius:22px;background:#FFFDF9;color:#3B1F4E;font-size:18px}
+.cols{display:grid;grid-template-columns:44px repeat(3,minmax(0,1fr));column-gap:4px;padding-right:8px}
+.heads{padding-bottom:6px;border-bottom:1px solid #e3d9ea}
+.head{text-align:center;padding:6px 0;border-radius:8px}.head strong{display:block;font-size:13px}.head span{font-size:11px}
+.scroll{flex:1;min-height:0;overflow-y:auto}.scroll .cols{padding-top:8px;padding-bottom:16px}
+.col,.times{position:relative;height:768px}.col{background:#FFFDF9}
+.times span{position:absolute;right:6px;font-size:11px;color:#6b5f72}
+.slot{position:absolute;left:0;right:0;height:32px;padding:0;border:0;border-top:1px solid #e3d9ea;background:transparent}
+.slot.half{border-top-color:#f3eef6}
+.block{position:absolute;left:1px;right:1px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;padding:4px 6px;border:1px solid #3B1F4E33;border-radius:6px;color:#2b1538;font-size:11px;line-height:1.25}
+.block strong{font-size:12px}
+footer{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid #e3d9ea}
+footer span{flex:1;font-size:11px;line-height:1.4;color:#6b5f72}
+.primary{height:46px;padding:0 18px;border:0;border-radius:8px;background:#3B1F4E;color:#fff;font-size:14px;font-weight:700}
+.primary:disabled{background:#8d8294;cursor:not-allowed}
+.plain{height:46px;padding:0 18px;border:1px solid #3B1F4E;border-radius:8px;background:transparent;color:#3B1F4E;font-size:14px}
+dialog{width:100%;max-width:480px;max-height:92dvh;margin:auto auto 0;padding:18px 16px 20px;border:0;border-radius:18px 18px 0 0;background:#FFFDF9;color:#302638}
+dialog::backdrop{background:#2b153866}
+dialog h2{font-size:21px;margin-bottom:10px}
+label{display:block;font-size:12px;margin-bottom:10px}
+input,select{display:block;width:100%;height:44px;margin-top:4px;padding:0 10px;border:1px solid #cdbdd8;border-radius:8px;background:#fff;font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{margin:0 0 10px;font-size:12px;line-height:1.5;color:#6b5f72}.note.bad{color:#8a2a3b}
+.actions{display:flex;gap:10px}.actions button{flex:1}
+.preview{padding:10px 12px;border-radius:10px;background:#f1eaf5;font-size:12px;line-height:1.6;margin-bottom:10px}
+.info{font-size:14px;line-height:1.7;margin:0 0 10px}
+.danger{border-color:#8a2a3b;color:#8a2a3b}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <button type="button" class="nav" id="prev" aria-label="Previous day">‹</button>
+    <div><h1 id="day"></h1><span id="summary"></span></div>
+    <button type="button" class="nav" id="next" aria-label="Next day">›</button>
+  </header>
+  <div class="cols heads" id="heads"></div>
+  <div class="scroll"><div class="cols" id="grid"></div></div>
+  <footer><span>Prototype with sample bookings. Nothing is saved: a refresh resets it.</span><button type="button" class="primary" id="new">+ New booking</button></footer>
+</div>
+
+<dialog id="form" aria-labelledby="form-title">
+  <h2 id="form-title">New booking</h2>
+  <label>Client name<input id="name" autocomplete="off"></label>
+  <label>WhatsApp number<input id="phone" type="tel" autocomplete="off"></label>
+  <label>Service<select id="service"></select></label>
+  <div class="two"><label>With<select id="staff"></select></label><label>Starts at<select id="start"></select></label></div>
+  <p class="note" id="note" role="status"></p>
+  <div class="actions"><button type="button" class="plain" data-close>Cancel</button><button type="button" class="primary" id="save">Save booking</button></div>
+</dialog>
+
+<dialog id="detail" aria-labelledby="d-name">
+  <h2 id="d-name"></h2>
+  <p class="info" id="d-info"></p>
+  <div class="preview"><strong>WhatsApp reminder preview</strong><br><span id="d-msg"></span></div>
+  <div class="actions"><button type="button" class="plain danger" id="remove">Cancel booking</button><button type="button" class="primary" data-close>Done</button></div>
+</dialog>
+
+<script>
+const STAFF=[['Vrudhi','#E6DAF0'],['Staff 2','#F6DED6'],['Staff 3','#DAEADF']];
+// name, minutes (guesses, to be confirmed), price (0 = priced by design)
+const SERVICES=[['Extensions + gel polish',120,1099],['Gel polish',45,499],['Temporary nails',60,799],['Overlays',75,899],['Refills',90,899],['Russian extensions',150,2100],['Removal',30,300],['Bridal set',180,0]];
+let day=0,nextId=6,open=null;
+let bookings=[[1,0,0,60,0,'Client A'],[2,0,0,240,1,'Client B'],[3,0,1,120,4,'Client C'],[4,0,2,30,1,'Client D'],[5,0,1,390,5,'Client E']]
+  .map(([id,day,staff,start,service,client])=>({id,day,staff,start,service,client,phone:''}));
+
+const $=id=>document.getElementById(id);
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const clock=m=>{const t=600+m,h=Math.floor(t/60);return ((h+11)%12+1)+':'+String(t%60).padStart(2,'0')+(h<12?' am':' pm')};
+const money=n=>'₹'+n.toLocaleString('en-IN');
+const total=list=>list.reduce((n,b)=>n+SERVICES[b.service][2],0);
+const date=()=>{const d=new Date();d.setDate(d.getDate()+day);return d};
+const label=d=>d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+
+function render(){
+  const today=bookings.filter(b=>b.day===day);
+  $('day').textContent=label(date());
+  $('summary').textContent=today.length+' booking'+(today.length===1?'':'s')+' · '+money(total(today));
+  $('heads').replaceChildren(el('span'),...STAFF.map(([name,color],s)=>{
+    const h=el('div',{className:'head'},el('strong',{textContent:name}),el('span',{textContent:money(total(today.filter(b=>b.staff===s)))}));
+    h.style.background=color;return h}));
+  const times=el('div',{className:'times'});
+  for(let i=0;i<12;i++){const t=el('span',{textContent:clock(i*60).replace(':00','')});t.style.top=i*64+'px';times.append(t)}
+  $('grid').replaceChildren(times,...STAFF.map(([name,color],s)=>{
+    const col=el('div',{className:'col'});
+    for(let i=0;i<24;i++){
+      const b=el('button',{type:'button',className:'slot'+(i%2?' half':''),onclick:()=>openForm(s,i*30)});
+      b.setAttribute('aria-label','Book '+name+' at '+clock(i*30));b.style.top=i*32+'px';col.append(b)}
+    today.filter(x=>x.staff===s).forEach(x=>{
+      const [service,mins]=SERVICES[x.service];
+      const b=el('button',{type:'button',className:'block',onclick:()=>openDetail(x)},el('strong',{textContent:x.client}),el('span',{textContent:clock(x.start)}),el('span',{textContent:service}));
+      Object.assign(b.style,{top:x.start/30*32+'px',height:mins/30*32-2+'px',background:color});col.append(b)});
+    return col}));
+}
+
+function check(asked){
+  const staff=+$('staff').value,start=+$('start').value,end=start+SERVICES[$('service').value][1];
+  const clash=bookings.find(b=>b.day===day&&b.staff===staff&&start<b.start+SERVICES[b.service][1]&&b.start<end);
+  let text='Blocks '+clock(start)+' to '+clock(end)+'.',bad=false;
+  if(clash){text=STAFF[staff][0]+' is already booked with '+clash.client+' then. Pick another time or person.';bad=true}
+  else if(end>720){text='This would run past closing time, 10 pm.';bad=true}
+  const missing=asked&&!$('name').value.trim();
+  if(missing&&!bad)text='Add the client name to save.';
+  $('note').textContent=text;$('note').classList.toggle('bad',bad||missing);$('save').disabled=bad;
+  return !bad;
+}
+
+function openForm(staff,start){
+  $('name').value='';$('phone').value='';$('service').value=0;$('staff').value=staff;$('start').value=start;
+  check();$('form').showModal();
+}
+
+function openDetail(b){
+  const [service,mins,price]=SERVICES[b.service];open=b.id;
+  $('d-name').textContent=b.client;
+  $('d-info').replaceChildren(service,el('br'),clock(b.start)+' to '+clock(b.start+mins),el('br'),'With '+STAFF[b.staff][0]+' · '+(price?money(price):'Price by design'),...(b.phone?[el('br'),b.phone]:[]));
+  $('d-msg').textContent='Hi '+b.client+', a reminder of your '+service.toLowerCase()+' at Rudhi Nail Club on '+label(date())+' at '+clock(b.start)+'.';
+  $('detail').showModal();
+}
+
+SERVICES.forEach(([n,m],i)=>$('service').add(new Option(n+' · '+m+' min',i)));
+STAFF.forEach(([n],i)=>$('staff').add(new Option(n,i)));
+for(let i=0;i<24;i++)$('start').add(new Option(clock(i*30),i*30));
+['service','staff','start','name'].forEach(id=>$(id).addEventListener('input',()=>check()));
+$('save').onclick=()=>{
+  if(!check(true)||!$('name').value.trim())return;
+  bookings.push({id:nextId++,day,staff:+$('staff').value,start:+$('start').value,service:+$('service').value,client:$('name').value.trim(),phone:$('phone').value.trim()});
+  $('form').close();render();
+};
+$('remove').onclick=()=>{bookings=bookings.filter(b=>b.id!==open);$('detail').close();render()};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('prev').onclick=()=>{day--;render()};
+$('next').onclick=()=>{day++;render()};
+$('new').onclick=()=>openForm(0,0);
+render();
+</script>
+</body>
+</html>
