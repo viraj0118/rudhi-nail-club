@@ -292,13 +292,16 @@ a.service-card{display:flex;flex-direction:column;align-items:flex-start}
   .service-page .booking-band>div{flex:0 0 100%;margin:0 0 8px}
 }
 
-/* Tablets: collapsed menu and quick contact bar */
-@media(min-width:681px) and (max-width:1200px){
+/* Collapsed menu: narrow windows, and touch tablets up to 1200px */
+@media(min-width:681px) and (max-width:900px), (min-width:901px) and (max-width:1200px) and (hover:none) and (pointer:coarse){
   .menu-toggle{display:block;padding:8px 12px}
   .nav-links{display:none;position:absolute;top:86px;left:0;right:0;background:var(--cream);padding:22px 7vw 28px;flex-direction:column;align-items:stretch;gap:20px;font-size:15px;border-bottom:1px solid #e9e1e9;max-height:calc(100vh - 86px);overflow-y:auto}
   .nav-links.open{display:flex}
   .nav-links .nav-cta{text-align:center}
+}
 
+/* Quick contact bar: touch tablets only, never mouse desktops */
+@media(min-width:681px) and (max-width:1200px) and (hover:none) and (pointer:coarse){
   body{padding-bottom:62px}
   .mobile-quick-actions{position:fixed;display:grid;grid-template-columns:.8fr 1.5fr .8fr;gap:1px;left:0;right:0;bottom:0;z-index:20;background:#e8ddec;border-top:1px solid #d9c9e5;box-shadow:0 -5px 20px #28173512}
   .mobile-quick-actions a{display:grid;place-items:center;min-height:58px;background:var(--purple);color:white;font-size:12px;font-weight:600}
@@ -307,4 +310,12 @@ a.service-card{display:flex;flex-direction:column;align-items:flex-start}
   .mobile-quick-actions a.mobile-instagram{background:#806092}
   .mobile-quick-actions a.mobile-youtube{background:#a33b42}
   .service-page .mobile-quick-actions{grid-template-columns:.8fr 1.5fr .8fr}
+}
+
+/* Smaller desktop windows: keep the full menu on one line */
+@media(min-width:901px) and (max-width:1300px) and (hover:hover), (min-width:901px) and (max-width:1300px) and (pointer:fine){
+  .site-header{padding:0 3vw}
+  .brand-logo{width:170px}
+  .nav-links{gap:16px;white-space:nowrap}
+  .nav-links>a[href*="instagram.com"],.nav-links>a[href*="youtube.com"]{display:none}
 }
