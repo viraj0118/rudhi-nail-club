@@ -258,3 +258,36 @@ a.service-card{display:flex;flex-direction:column;align-items:flex-start}
 @media(max-width:680px){
   .guide-card{flex-direction:column;align-items:flex-start;gap:10px;padding:18px}
 }
+
+/* Gel vs acrylic guide page */
+.service-page-content.guide>p:not(.eyebrow){font-size:14px}
+.compare{width:100%;max-width:900px;border-collapse:collapse;margin:30px 0 0;font-size:14px}
+.compare th,.compare td{padding:15px 18px;text-align:left;vertical-align:top;border-bottom:1px solid #eee5f0;line-height:1.7}
+.compare thead th{font-family:"Playfair Display",serif;font-weight:500;font-size:19px;color:var(--purple);border-bottom:2px solid var(--purple)}
+.compare thead td{border-bottom:2px solid var(--purple)}
+.compare tbody th{color:var(--purple);white-space:nowrap;font-size:13px}
+.compare tbody td{width:42%;color:var(--muted)}
+.choose{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:900px;margin-top:36px}
+.choose article{background:#f4eef7;border:1px solid #e8ddec;padding:26px}
+.choose h3{font-family:"Playfair Display",serif;font-weight:500;color:var(--purple);font-size:22px;margin:0 0 10px}
+.choose p{margin:0;font-size:13px;line-height:1.9;color:var(--muted)}
+.choose a,.guide-care a,.price-note p a{color:var(--purple);text-decoration:underline}
+.service-faq.guide-care{padding-bottom:30px}
+.service-faq.guide-care h2{margin-bottom:18px;font-size:clamp(28px,3.5vw,40px)}
+.service-faq.guide-care>p:not(.eyebrow){font-size:14px;line-height:1.9;color:var(--muted)}
+.booking-band>div>p:not(.eyebrow){max-width:520px;font-size:13px;line-height:1.9;margin:12px 0 0}
+@media(max-width:680px){
+  .choose{grid-template-columns:1fr}
+  .compare thead{display:none}
+  .compare,.compare tbody{display:block}
+  .compare tr{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;padding:14px 0;border-bottom:1px solid #eee5f0}
+  .compare tbody th{grid-column:1/-1}
+  .compare th,.compare td{border:0;padding:4px 0}
+  .compare tbody td{width:auto;font-size:13px}
+  .compare tbody td::before{content:attr(data-type);display:block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9273a5}
+}
+
+@media(max-width:680px){
+  .service-page .booking-band{display:flex;gap:12px}
+  .service-page .booking-band>div{flex:0 0 100%;margin:0 0 8px}
+}
