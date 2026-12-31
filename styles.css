@@ -319,3 +319,28 @@ a.service-card{display:flex;flex-direction:column;align-items:flex-start}
   .nav-links{gap:16px;white-space:nowrap}
   .nav-links>a[href*="instagram.com"],.nav-links>a[href*="youtube.com"]{display:none}
 }
+
+/* Mobile-first preview layer: gallery-led homepage, conversion-focused phone layout.
+   Base rules below target phones; min-width queries restore the desktop layout. */
+.trust-strip{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;padding:16px 6vw;background:#fffdf9;border-bottom:1px solid #eee5f0;font-size:12px;color:var(--muted)}
+.trust-strip strong{color:var(--purple)}
+@media(max-width:680px){
+  .hero{min-height:0;padding:44px 6vw 34px;gap:6px}
+  .hero h1{font-size:44px}
+  .hero-text{font-size:15px;line-height:1.7;margin:18px 0}
+  .hero-actions{flex-direction:column;align-items:stretch;gap:14px}
+  .hero-actions .button-primary{text-align:center;padding:18px 22px;font-size:14px;border-radius:8px}
+  .hero-actions .text-link{text-align:center;border-bottom:0;font-size:13px;padding:6px}
+  .hero-note{margin-top:22px;justify-content:center}
+  .hero-art{display:none}
+  .section-pad{padding:48px 6vw}
+  .gallery{padding-top:40px}
+  .photo-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .photo-grid .photo-card:first-child{grid-column:1/-1}
+  .photo-grid .photo-card:first-child img{height:340px}
+  .photo-card img{height:200px}
+  .gallery-more{width:100%;padding:16px;font-size:13px;border-radius:8px}
+  .service-card{min-height:0}
+  .button,.footer-book{min-height:48px}
+  body{padding-bottom:64px}
+}
