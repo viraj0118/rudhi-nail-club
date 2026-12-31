@@ -77,7 +77,6 @@ document.addEventListener("click", (event) => {
 
 
   const formRoutes = {
-    "/book/": "booking_form_click",
     "/course-enquiry/": "course_enquiry_click",
     "/apply/": "job_application_click",
     "/form/": "feedback_form_click",
